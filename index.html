@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganoderma Plant Disease Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Ganoderma Plant Disease Detection</h1>
+            <p class="subtitle">Upload an image to detect Ganoderma fungus on plants</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <p class="upload-text">Drag and drop an image here, or click to select</p>
+                    <p class="upload-hint">Supports JPGff, PNG, JPEG formats</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+                <div class="api-config" style="display: none;">
+                    <label for="apiKey">Roboflow API Key:</label>
+                    <input type="password" id="apiKey" placeholder="Enter your Roboflow API key" readonly>
+                    <small>API key is pre-configured</small>
+                </div>
+                <div class="detection-type-selector">
+                    <label for="detectionType">Detection Type:</label>
+                    <select id="detectionType">
+                        <option value="ganoderma">🌿 Ganoderma Disease</option>
+                        <option value="palm-leaves">🌴 Palm Tree Leaves Disease</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button id="cameraBtn" class="camera-btn">📷 Use Camera</button>
+                    <button id="detectBtn" class="detect-btn" disabled>Detect Disease</button>
+                </div>
+                <div class="camera-controls" style="display: none;">
+                    <button id="captureBtn" class="capture-btn">📸 Capture Photo</button>
+                    <button id="stopCameraBtn" class="stop-camera-btn">⏹ Stop Camera</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Detection Results</h2>
+                <div class="image-container">
+                    <canvas id="resultCanvas"></canvas>
+                </div>
+                <div class="results-info">
+                    <div class="detection-count" id="detectionCount"></div>
+                    <div class="detections-list" id="detectionsList"></div>
+                </div>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <h2>Preview</h2>
+                <div class="image-container">
+                    <img id="previewImage" alt="Preview">
+                </div>
+            </div>
+
+            <div class="camera-section" id="cameraSection" style="display: none;">
+                <h2>Camera</h2>
+                <div class="image-container">
+                    <video id="cameraVideo" autoplay playsinline></video>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing image...</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
